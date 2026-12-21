@@ -13,6 +13,10 @@ window.PORTFOLIO = {
    This is the only file you need to edit to add or change work.
    The page is built from this file. README.md explains each field.
    =============================================================== */
+   PORTFOLIO DATA
+   This is the only file you need to edit to add or change work.
+   The page is built from this file. README.md explains each field.
+   =============================================================== */
 
 window.PORTFOLIO = {
 
