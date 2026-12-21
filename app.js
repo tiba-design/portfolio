@@ -195,6 +195,7 @@
         var a = el("a", null, clean(item.label));
         a.href = clean(item.url);
         a.rel = "noopener";
+        a.target = "_blank";
         li.appendChild(a);
         linkList.appendChild(li);
       });
