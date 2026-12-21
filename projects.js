@@ -9,10 +9,6 @@ window.PORTFOLIO = {
   /* Name, tagline and browser tab title */
   profile: {
     name: "Alaa Ali",
-    tagline: "Graphic design for logos, print layouts and social visuals.",
-    siteTitle: "Alaa Ali · Design Portfolio"
-  },
-
    PORTFOLIO DATA
    This is the only file you need to edit to add or change work.
    The page is built from this file. README.md explains each field.
@@ -94,6 +90,18 @@ window.PORTFOLIO = {
       link: ""
     }
   ],
+
+  /* Islamic Reminder Series: a separate section, shown under Work */
+  reminders: {
+    intro: "A series of Arabic typographic reminder posters, designed for sharing on social media.",
+    items: [
+      {
+        title: "Green Dome",
+        note: "Quranic text set in Arabic calligraphy over a photograph of the Green Dome, composed for a square social post.",
+        image: "reminder-green-dome.jpg"
+      }
+    ]
+  },
 
   /* Projects in progress: shown in the Projects section */
   inProgress: []
