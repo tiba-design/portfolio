@@ -9,7 +9,7 @@ window.PORTFOLIO = {
   /* Name, tagline and browser tab title */
   profile: {
     name: "Alaa Ali",
-    tagline: "",
+    tagline: "Graphic design for logos, print layouts and social visuals.",
     siteTitle: "Alaa Ali · Design Portfolio"
   },
 
