@@ -23,7 +23,7 @@ window.PORTFOLIO = {
 
   /* Contact: email plus any links you want shown */
   contact: {
-    email: "",
+    email: "alaa.ali133445@gmail.com",
     links: [
       /* { label: "Instagram", url: "https://..." }, */
       /* { label: "Behance", url: "https://..." } */
@@ -105,3 +105,4 @@ window.PORTFOLIO = {
     }
   ]
 };
+
