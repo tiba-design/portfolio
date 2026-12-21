@@ -63,6 +63,78 @@
   var projects = Array.isArray(data.projects) ? data.projects : [];
 
   if (grid) {
+   Renders the page from projects.js.
+   You do not need to edit this file to add work.
+   =============================================================== */
+
+(function () {
+  "use strict";
+
+  var data = window.PORTFOLIO || {};
+  var profile = data.profile || {};
+  var about = data.about || {};
+  var contact = data.contact || {};
+
+  var PH = {
+    tagline: "Add a one-line tagline about your design work.",
+    projectTitle: "Project title",
+    projectDescription: "One or two lines about the project: the brief, what you designed, and what came of it.",
+    progressTitle: "Project title",
+    progressStatus: "In progress",
+    progressNote: "What is done so far, and what comes next.",
+    about: [
+      "Write a short paragraph about yourself: what you design, how you work, and what you are looking for.",
+      "A second short paragraph: your background, the tools you use, or the kind of projects you enjoy most."
+    ],
+    email: "your@email.com"
+  };
+
+  function clean(value) {
+    return typeof value === "string" ? value.trim() : "";
+  }
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  /* Hide a section and its nav link when it has no real content. */
+  function hideSection(id) {
+    var section = document.getElementById(id);
+    if (section) section.hidden = true;
+    var link = document.querySelector('.site-nav a[href="#' + id + '"]');
+    if (link && link.parentElement) link.parentElement.hidden = true;
+  }
+
+  /* Put a value in a node, or a muted placeholder when the value is empty. */
+  function fill(node, value, fallback) {
+    if (!node) return;
+    node.textContent = "";
+    var text = clean(value);
+    if (text) {
+      node.textContent = text;
+      return;
+    }
+    if (!fallback) return;
+    var span = el("span", "ph", fallback);
+    node.appendChild(span);
+  }
+
+  /* Name and tagline */
+  var name = clean(profile.name) || "Alaa Ali";
+  var nameNodes = document.querySelectorAll("[data-name]");
+  for (var i = 0; i < nameNodes.length; i++) nameNodes[i].textContent = name;
+
+  fill(document.querySelector("[data-tagline]"), profile.tagline, PH.tagline);
+  document.title = clean(profile.siteTitle) || name + " · Design Portfolio";
+
+  /* Work grid */
+  var grid = document.getElementById("work-grid");
+  var projects = Array.isArray(data.projects) ? data.projects : [];
+
+  if (grid) {
     if (!projects.length) {
       grid.appendChild(el("p", "ph", "No projects yet. Add one in projects.js."));
     }
@@ -126,13 +198,14 @@
 
   /* Projects in progress */
   var list = document.getElementById("progress-list");
-  var running = Array.isArray(data.inProgress) ? data.inProgress : [];
+  var running = (Array.isArray(data.inProgress) ? data.inProgress : []).filter(function (item) {
+    item = item || {};
+    return clean(item.title) || clean(item.note);
+  });
+
+  if (!running.length) hideSection("projects");
 
   if (list) {
-    if (!running.length) {
-      list.appendChild(el("li", "progress-item ph", "Nothing in progress right now."));
-    }
-
     running.forEach(function (item) {
       item = item || {};
       var row = el("li", "progress-item");
@@ -162,11 +235,13 @@
   /* About */
   var aboutBody = document.getElementById("about-body");
   if (aboutBody) {
-    var paragraphs = Array.isArray(about.paragraphs) ? about.paragraphs : ["", ""];
-    if (!paragraphs.length) paragraphs = ["", ""];
-    paragraphs.forEach(function (text, index) {
+    var paragraphs = (Array.isArray(about.paragraphs) ? about.paragraphs : []).filter(function (text) {
+      return clean(text);
+    });
+    if (!paragraphs.length) hideSection("about");
+    paragraphs.forEach(function (text) {
       var paragraph = el("p");
-      fill(paragraph, text, PH.about[Math.min(index, PH.about.length - 1)]);
+      fill(paragraph, text, "");
       aboutBody.appendChild(paragraph);
     });
   }
