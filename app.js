@@ -101,6 +101,44 @@
   }
 
   /* Hide a section and its nav link when it has no real content. */
+   Renders the page from projects.js.
+   You do not need to edit this file to add work.
+   =============================================================== */
+
+(function () {
+  "use strict";
+
+  var data = window.PORTFOLIO || {};
+  var profile = data.profile || {};
+  var about = data.about || {};
+  var contact = data.contact || {};
+
+  var PH = {
+    tagline: "Add a one-line tagline about your design work.",
+    projectTitle: "Project title",
+    projectDescription: "One or two lines about the project: the brief, what you designed, and what came of it.",
+    progressTitle: "Project title",
+    progressStatus: "In progress",
+    progressNote: "What is done so far, and what comes next.",
+    about: [
+      "Write a short paragraph about yourself: what you design, how you work, and what you are looking for.",
+      "A second short paragraph: your background, the tools you use, or the kind of projects you enjoy most."
+    ],
+    email: "your@email.com"
+  };
+
+  function clean(value) {
+    return typeof value === "string" ? value.trim() : "";
+  }
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  /* Hide a section and its nav link when it has no real content. */
   function hideSection(id) {
     var section = document.getElementById(id);
     if (section) section.hidden = true;
@@ -194,6 +232,41 @@
       card.appendChild(body);
       grid.appendChild(card);
     });
+  }
+
+  /* Islamic Reminder Series */
+  var reminderGrid = document.getElementById("reminder-grid");
+  var reminders = (data.reminders && Array.isArray(data.reminders.items)) ? data.reminders.items.filter(function (item) {
+    return item && clean(item.image);
+  }) : [];
+
+  if (reminderGrid) {
+    if (!reminders.length) {
+      hideSection("reminders");
+    } else {
+      var reminderSection = document.getElementById("reminders");
+      if (reminderSection) reminderSection.hidden = false;
+      var reminderNav = document.querySelector('.site-nav a[href="#reminders"]');
+      if (reminderNav && reminderNav.parentElement) reminderNav.parentElement.hidden = false;
+
+      reminders.forEach(function (item) {
+        var figure = document.createElement("figure");
+        figure.className = "reminder";
+
+        var image = document.createElement("img");
+        image.src = clean(item.image);
+        image.alt = clean(item.title) || "Reminder poster";
+        image.loading = "lazy";
+        figure.appendChild(image);
+
+        var caption = document.createElement("figcaption");
+        if (clean(item.title)) caption.appendChild(el("h3", null, clean(item.title)));
+        if (clean(item.note)) caption.appendChild(el("p", null, clean(item.note)));
+        figure.appendChild(caption);
+
+        reminderGrid.appendChild(figure);
+      });
+    }
   }
 
   /* Projects in progress */
