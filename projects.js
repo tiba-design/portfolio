@@ -25,6 +25,7 @@ window.PORTFOLIO = {
   contact: {
     email: "alaa.ali133445@gmail.com",
     links: [
+      { label: "Facebook", url: "https://www.facebook.com/AlaaAli1112" }
       /* { label: "Instagram", url: "https://..." }, */
       /* { label: "Behance", url: "https://..." } */
     ]
