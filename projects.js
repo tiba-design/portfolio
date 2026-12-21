@@ -13,12 +13,23 @@ window.PORTFOLIO = {
     siteTitle: "Alaa Ali · Design Portfolio"
   },
 
+   PORTFOLIO DATA
+   This is the only file you need to edit to add or change work.
+   The page is built from this file. README.md explains each field.
+   =============================================================== */
+
+window.PORTFOLIO = {
+
+  /* Name, tagline and browser tab title */
+  profile: {
+    name: "Alaa Ali",
+    tagline: "Graphic design for logos, print layouts and social visuals.",
+    siteTitle: "Alaa Ali · Design Portfolio"
+  },
+
   /* About: one string per paragraph */
   about: {
-    paragraphs: [
-      "",
-      ""
-    ]
+    paragraphs: []
   },
 
   /* Contact: email plus any links you want shown */
@@ -85,24 +96,5 @@ window.PORTFOLIO = {
   ],
 
   /* Projects in progress: shown in the Projects section */
-  inProgress: [
-    {
-      title: "",
-      status: "",
-      note: "",
-      updated: ""
-    },
-    {
-      title: "",
-      status: "",
-      note: "",
-      updated: ""
-    },
-    {
-      title: "",
-      status: "",
-      note: "",
-      updated: ""
-    }
-  ]
+  inProgress: []
 };
