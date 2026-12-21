@@ -137,6 +137,42 @@
     if (text != null) node.textContent = text;
     return node;
   }
+   Renders the page from projects.js.
+   You do not need to edit this file to add work.
+   =============================================================== */
+
+(function () {
+  "use strict";
+
+  var data = window.PORTFOLIO || {};
+  var profile = data.profile || {};
+  var about = data.about || {};
+  var contact = data.contact || {};
+
+  var PH = {
+    tagline: "Add a one-line tagline about your design work.",
+    projectTitle: "Project title",
+    projectDescription: "One or two lines about the project: the brief, what you designed, and what came of it.",
+    progressTitle: "Project title",
+    progressStatus: "In progress",
+    progressNote: "What is done so far, and what comes next.",
+    about: [
+      "Write a short paragraph about yourself: what you design, how you work, and what you are looking for.",
+      "A second short paragraph: your background, the tools you use, or the kind of projects you enjoy most."
+    ],
+    email: "your@email.com"
+  };
+
+  function clean(value) {
+    return typeof value === "string" ? value.trim() : "";
+  }
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
 
   /* Hide a section and its nav link when it has no real content. */
   function hideSection(id) {
