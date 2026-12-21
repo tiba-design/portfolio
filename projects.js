@@ -75,11 +75,11 @@ window.PORTFOLIO = {
       link: ""
     },
     {
-      title: "",
-      category: "",
-      year: "",
-      description: "",
-      cover: "",
+      title: "Arabic Achievement Certificate",
+      category: "Print / Certificate",
+      year: "2026",
+      description: "Certificate design in deep green and gold: an ornamental frame, hanging lanterns and a mosque silhouette behind an open Quran, with the award lines centred and a ruled line left blank for the student name.",
+      cover: "arabic-certificate.jpg",
       link: ""
     }
   ],
